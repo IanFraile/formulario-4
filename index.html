@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva</title>
+</head>
+<body>
+    <h1>Reserva Hotel</h1>
+    <form action="procesa.php" onsubmit="return validaFormulario()">
+
+        <label for="nom-ape">Nombre y Apellidos</label>
+        <input type="text" name="nom-ape" id="nom-ape">
+
+        <p>
+            <label for="dias">Dias de alojamiento</label>
+            <input type="number" name="dias" id="dias" min="0">
+        </p>
+
+        <label for="fumador">Fumador</label>
+        <input type="checkbox" name="fumador" id="fumador">
+
+        <p>
+            <label for="fecha">Fecha de alojamiento</label>
+            <input type="date" name="fecha" id="fecha">
+        </p>
+    
+        <input type="submit" value="Reservar">
+    </form>
+
+    <script>
+        function validaFormulario(){
+            let nombreApellidos = document.getElementById("nom-ape").value;
+            if (nombreApellidos.length<10){
+                document.getElementById("nom-ape").focus();
+                alert ("Escriba su nombre y sus dos apellidos");
+                return false;
+            }
+            let diasAvalidar = document.getElementById("dias").value;
+            if (diasAvalidar<3){
+                document.getElementById("dias").focus();
+                alert ("No se pueden reservar menos de tres dias");
+                return false;
+            }
+            let fumadorAvalidar = document.getElementById("fumador").checked;
+            if (fumadorAvalidar == true){
+                alert ("No se admiten fumadores");
+                return false;
+            }
+            let fechaLlegada = document.getElementById("fecha").value;
+            if (fechaLlegada < "2026-02-20"){
+                alert ("No se puede reservar para el mismo dia");
+                return false;
+            }
+            return true
+        }
+    </script>
+</body>
+</html>
