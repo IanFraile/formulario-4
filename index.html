@@ -54,7 +54,7 @@
             alert (hoy);
             
             let fechaLlegadaDate = new Date(fechaLlegada);
-            if (fechaLlegada < fechaLlegadaDate){
+            if (fechaLlegadaDate < hoy){
                 alert ("No se puede reservar para el mismo dia");
                 return false;
             }
