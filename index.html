@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-ES">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +48,13 @@
                 return false;
             }
             let fechaLlegada = document.getElementById("fecha").value;
-            if (fechaLlegada < "2026-02-20"){
+            alert (fechaLlegada);
+
+            let hoy = new Date();
+            alert (hoy);
+            
+            let fechaLlegadaDate = new Date(fechaLlegada);
+            if (fechaLlegada < fechaLlegadaDate){
                 alert ("No se puede reservar para el mismo dia");
                 return false;
             }
